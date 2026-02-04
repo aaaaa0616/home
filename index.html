@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aaaaa0616的首页</title>
+    <!-- 引入Tailwind CSS实现快速样式搭建 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome图标库（用于GitHub和B站图标，无需本地下载） -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <!-- 自定义配置：适配深蓝色背景 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // 主色调：沉稳深蓝色（背景用）
+                        bgDarkBlue: '#0A192F',
+                        bgDarkBlueLight: '#112240',
+                        // 辅助色：浅灰蓝（装饰用，适配深蓝背景）
+                        accent: '#89A7C2',
+                        // 中性色：深灰渐变相关
+                        grayDeep: '#6C757D',
+                        grayLight: '#CED4DA'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            /* 自定义工具类：项目链接/图标悬停动效 */
+            .link-hover {
+                @apply transition-all duration-300 hover:translate-y-[-2px] hover:shadow-lg hover:shadow-accent/20;
+            }
+            /* 自定义工具类：标题下方装饰线 */
+            .title-decoration {
+                @apply w-24 h-0.5 bg-accent/70 mx-auto mt-4 mb-12;
+            }
+            /* 自定义工具类：深灰色渐变字体 + 加粗 */
+            .text-gradient-gray-bold {
+                @apply font-bold;
+                background-image: linear-gradient(to right, #CED4DA, #6C757D);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-bgDarkBlue to-bgDarkBlueLight flex flex-col items-center justify-center py-16 px-4">
+    <!-- 页面容器（限制最大宽度，保证大屏下不松散） -->
+    <div class="max-w-2xl w-full text-center">
+        <!-- 主标题区域 -->
+        <h1 class="text-[clamp(2rem,5vw,3rem)] tracking-wide text-gradient-gray-bold">
+            欢迎来到aaaaa0616的首页
+        </h1>
+        <!-- 标题下方精致装饰线 -->
+        <div class="title-decoration"></div>
+
+        <!-- 项目链接栏头部 -->
+        <div class="flex flex-col sm:flex-row justify-between items-center sm:items-baseline mb-8 text-left w-full">
+            <h2 class="text-[clamp(1.2rem,3vw,1.5rem)] mb-2 sm:mb-0 text-gradient-gray-bold">
+                项目链接
+            </h2>
+            <p class="text-sm italic text-gradient-gray-bold">
+                请确保网络连接畅通
+            </p>
+        </div>
+
+        <!-- 项目链接列表 -->
+        <div class="space-y-4">
+            <!-- 第一个项目：2026新春倒计时 -->
+            <a 
+                href="https://aaaaa0616.github.io/2026countdown/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="block py-5 px-6 bg-bgDarkBlueLight rounded-xl border border-accent/20 shadow-md link-hover"
+            >
+                <p class="text-lg text-gradient-gray-bold">2026新春倒计时</p>
+            </a>
+
+            <!-- 第二个项目：修正为“简单日历” -->
+            <a 
+                href="https://aaaaa0616.github.io/calendar/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="block py-5 px-6 bg-bgDarkBlueLight rounded-xl border border-accent/20 shadow-md link-hover"
+            >
+                <p class="text-lg text-gradient-gray-bold">简单日历</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- 新增：底部社交图标链接（GitHub + B站） -->
+    <div class="flex justify-center space-x-8 mt-12 link-hover">
+        <!-- GitHub图标 + 链接 -->
+        <a 
+            href="https://github.com/aaaaa0616" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="text-accent/80 hover:text-accent text-2xl"
+        >
+            <i class="fa-brands fa-github"></i>
+        </a>
+        <!-- B站图标 + 链接 -->
+        <a 
+            href="https://space.bilibili.com/1617243721" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="text-accent/80 hover:text-accent text-2xl"
+        >
+            <i class="fa-brands fa-bilibili"></i>
+        </a>
+    </div>
+
+    <!-- 底部版权信息 -->
+    <footer class="mt-6 text-xs text-gradient-gray-bold">
+        © 2026 aaaaa0616. All rights reserved.
+    </footer>
+</body>
+</html>
